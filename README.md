@@ -34,9 +34,11 @@ Zeyu Lei†, Xinyu Yang†, Chi-Man Pun, Jiancheng Lv, [Jizhe Zhou](https://knig
 
 ## 📰News
 
+- [2026/10] Our work, **[PAL](https://arxiv.org/abs/2610.07916)**, has been accepted to **NeurIPS 2026(Oral)**!!! It explicitly disentangles manipulation artifacts through pairwise edit relations to improve image manipulation localization across diverse architectures. 🎉🎉🎉
+
 - [2026/08/28] **Blog**: [分久必合：统一的伪造图像检测](https://knightzjz.github.io/blog/unified-fid.html) / [Unified Fake Image Detection](https://knightzjz.github.io/blog/unified-fid-en.html) — an introduction to the Unified Fake Image Detection task and the discussion on why this task matters, and where the field is heading.
 
-- [2026/06/19] [RITA](https://github.com/scu-zjz/RITA) [![Stars](https://img.shields.io/github/stars/scu-zjz/RITA?style=social)](https://github.com/scu-zjz/RITA), our latest autoregressive image manipulation localization framework designed to address the dimension collapse problem under realistic manipulation scenarios, has been accepted by **CVPR 2026 Findings**!!! 🎉🎉🎉
+- [2026/06/19] [RITA](https://github.com/scu-zjz/RITA) [![Stars](https://img.shields.io/github/stars/scu-zjz/RITA?style=social)](https://github.com/scu-zjz/RITA), our autoregressive image manipulation localization framework designed to address the dimension collapse problem under realistic manipulation scenarios, has been accepted by **CVPR 2026 Findings**!!! 🎉🎉🎉
 
 - [2025/05/26] A new code base for **all-domain fake image detection** have been released, for more details, please visit [ForensicHub](https://arxiv.org/abs/2505.11003) [![Stars](https://img.shields.io/github/stars/scu-zjz/ForensicHub?style=social)](https://github.com/scu-zjz/ForensicHub).
 - [2025/03/11] We have released pre-trained checkpoints on Baidu NetDisk that we utilized to report all metrics in the paper. Please see [this section](https://scu-zjz.github.io/IMDLBenCo-doc/guide/quickstart/2_load_ckpt.html#quick-testing-using-model-zoo-with-checkpoint) in our documents for details.
