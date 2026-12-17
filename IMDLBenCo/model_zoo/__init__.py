@@ -11,6 +11,7 @@ from .mesorch.mesorch import Mesorch
 from .sparse_vit.sparse_vit import SparseViT, SparseViTBackbone
 from .mscdi_net.MSCDI_Net import MSCDI_Net
 from .apsc_net.apsc_net import APSCNet
+from .hifi_net.hifi_net import HiFi_Net
 
 __all__ = [
     'IML_ViT',
@@ -26,5 +27,6 @@ __all__ = [
     "SparseViT",
     "SparseViTBackbone",
     "MSCDI_Net",
-    "APSCNet"
+    "APSCNet",
+    "HiFi_Net"
 ]
