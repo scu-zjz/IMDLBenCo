@@ -5,5 +5,5 @@ You can find the guide to download the pretrained weights of each model under th
 
 - [APSC-Net](./apsc_net/README.md) (CVPR 2024): pure-PyTorch inference
   adapter with official-checkpoint compatibility.
-- [HiFi-Net](./hifi_net/README.md) (CVPR 2023): Manipulation localization
+- [HiFi-Net](./hifi_net/README.md) (CVPR 2023): HRNet-based forgery manipulation localization
   model with training and testing scripts for Protocol-MVSS.
