@@ -1,9 +1,3 @@
-# ------------------------------------------------------------------------------
-# HiFi-Net: Hierarchical Fine-Grained Image Forgery Detection and Localization
-# Copyright (c) 2023 Xiao Guo. Licensed under the MIT License.
-# https://github.com/CHELSEA234/HiFi_IFDL
-# ------------------------------------------------------------------------------
-
 import torch
 import torch.nn as nn
 import torch.nn.functional as F
@@ -29,7 +23,7 @@ def str2bool(value):
 class HiFi_Net(nn.Module):
     def __init__(self,
                  hrnet_pretrain_path: str = None,
-                 freq_stem: str2bool = True,
+                 freq_stem: str2bool = False,
                  decoder_size: int = 0,
                  ):
         super(HiFi_Net, self).__init__()

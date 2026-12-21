@@ -1,9 +1,3 @@
-# ------------------------------------------------------------------------------
-# HiFi-Net: Hierarchical Fine-Grained Image Forgery Detection and Localization
-# Copyright (c) 2023 Xiao Guo. Licensed under the MIT License.
-# https://github.com/CHELSEA234/HiFi_IFDL
-# ------------------------------------------------------------------------------
-
 import torch
 import torch.nn as nn
 import torch.nn.functional as F

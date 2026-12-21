@@ -2,8 +2,6 @@
 # Copyright (c) Microsoft
 # Licensed under the MIT License.
 # Written by Ke Sun (sunk@mail.ustc.edu.cn)
-# Frequency stem from HiFi-Net (https://github.com/CHELSEA234/HiFi_IFDL),
-# Copyright (c) 2023 Xiao Guo, MIT License.
 # ------------------------------------------------------------------------------
 
 import os
@@ -260,7 +258,7 @@ class HighResolutionNet(nn.Module):
         self.bn2 = nn.BatchNorm2d(64, momentum=BN_MOMENTUM)
         self.relu = nn.ReLU(inplace=False)
 
-        self.use_freq_stem = config.get('FREQ_STEM', True)
+        self.use_freq_stem = config.get('FREQ_STEM', False)
         if self.use_freq_stem:
             self.conv1fre = nn.Conv2d(3, 64, kernel_size=3, stride=1, padding=1, bias=False)
             self.bn1fre = nn.BatchNorm2d(64, momentum=BN_MOMENTUM)

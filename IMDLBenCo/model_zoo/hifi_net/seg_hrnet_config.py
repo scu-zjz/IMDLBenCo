@@ -9,7 +9,7 @@ import copy
 
 HRNET_W18_SMALL_V2 = {
     'PRETRAINED': None,
-    'FREQ_STEM': True,
+    'FREQ_STEM': False,
     'STAGE1': {
         'NUM_MODULES': 1,
         'NUM_BRANCHES': 1,
@@ -45,7 +45,7 @@ HRNET_W18_SMALL_V2 = {
 }
 
 
-def get_hrnet_cfg(pretrain_path=None, freq_stem=True):
+def get_hrnet_cfg(pretrain_path=None, freq_stem=False):
     cfg = copy.deepcopy(HRNET_W18_SMALL_V2)
     cfg['PRETRAINED'] = pretrain_path
     cfg['FREQ_STEM'] = freq_stem
