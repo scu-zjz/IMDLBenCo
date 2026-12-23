@@ -16,7 +16,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: ["ubuntu-latest", "macos-latest", "windows-latest"]
+        os: ["ubuntu-24.04", "macos-latest", "windows-latest"]
         torch: [{base: '1.13.0', vision: '0.14.0'}, {base: '2.5.1', vision: '0.20.1'}]
         python: ["3.9", "3.12"]
         exclude:
@@ -41,9 +41,6 @@ jobs:
     - name: Install torch on ubuntu
       if: startsWith(matrix.os, 'ubuntu')
       run: |
-        sudo sed -i 's/azure\.//' /etc/apt/sources.list
-        sudo apt update
-        sudo apt install -y google-perftools
         pip install --no-cache-dir torch==${{ matrix.torch.base }}+cpu torchvision==${{ matrix.torch.vision }}+cpu --index-url https://download.pytorch.org/whl/cpu
         
     - name: Install testing dependencies
@@ -75,7 +72,6 @@ jobs:
     - name: Run '${{ matrix.testmarker }}' tests on Linux / Mac
       if: ${{ !startsWith(matrix.os, 'windows') }}
       env:
-        # LD_PRELOAD: /usr/lib/x86_64-linux-gnu/libtcmalloc.so.4
         PYTHONDONTWRITEBYTECODE: 1
       run: |
         pytest -vv --cov=IMDLBenCo --cov-report=xml tests/pytests

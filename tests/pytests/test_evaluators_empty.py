@@ -21,7 +21,7 @@ def test_epoch_update_with_empty_predict(EvaluatorClass, expected_value):
     result = evaluator.epoch_update()
     # 转换成 float 以兼容 float32 / float64 / Tensor 类型
     result = result.item() if isinstance(result, torch.Tensor) else float(result)
-    assert result == pytest.approx(expected_value, abs=1e-5), f"{EvaluatorClass.__name__} failed on remain-only data"
+    assert result == pytest.approx(float(expected_value), abs=1e-5), f"{EvaluatorClass.__name__} failed on remain-only data"
 
 @pytest.mark.parametrize("EvaluatorClass, expected_value", [
     (ImageF1, torch.tensor(1.0)),
