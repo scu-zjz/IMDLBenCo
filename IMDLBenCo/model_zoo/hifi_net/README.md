@@ -26,4 +26,4 @@ Pixel-level F1, last checkpoint (epoch 199), input size 256.
 
 ## Usage
 
-Training and testing scripts: `IMDLBenCo/statics/model_zoo/runs/demo_train_hifi_net.sh` and `demo_test_hifi_net.sh`. Add `--freq_stem True` for the frequency-stem variant.
+After `benco init model_zoo`, edit `runs/demo_train_hifi_net.sh` and `runs/demo_test_hifi_net.sh` in your project directory. Add `--freq_stem True` for the frequency-stem variant.

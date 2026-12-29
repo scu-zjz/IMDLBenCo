@@ -1,6 +1,9 @@
 import shutil
-from colorama import init, Fore, Style
 from pathlib import Path
+from typing import Iterable, Iterator
+
+from colorama import Fore, Style
+
 
 def copy_file(source: Path, destination: Path):
     """
@@ -20,33 +23,25 @@ def copy_file(source: Path, destination: Path):
     shutil.copy(source, destination)
     print(f"Copied {source.name} to {destination}.")
 
+
+def files_to_write(paths: Iterable[Path]) -> Iterator[Path]:
+    """Apply the overwrite choice to existing files within one batch."""
+    choice = None
+    for path in paths:
+        if path.exists():
+            if choice not in ('all', 'none'):
+                print(f'  {Fore.YELLOW}Warning: {path.name} already exists in {path.parent}.{Style.RESET_ALL}')
+                choice = input(f'  Do you want to overwrite {path.name}? (y/n/all/none): ').strip().lower()
+            if choice not in ('y', 'all'):
+                print(f'  Skipping {path.name}.\n')
+                continue
+        yield path
+
+
 def copy_files(source: Path, destination):
-    """
-    Copy files under a path without recursion, with checking and asking about the existence. 
-    """
-    yes_to_all, none_to_all=False, False
-    
-    for template_file in source.iterdir():
-        if template_file.is_file():
-            if template_file.name == "__init__.py":
-                continue  # skip __init__.py  files
-            destination_file = Path(destination) / template_file.name
-            if destination_file.exists():
-                if none_to_all:
-                    print(f'  Skipping {template_file.name}.\n')
-                    continue
-                if not yes_to_all:
-                    # Alert , whether overwrite?
-                    print(f'  {Fore.YELLOW}Warning: {template_file.name} already exists in {destination}.{Style.RESET_ALL}')
-                    user_input = input(f'  Do you want to overwrite {template_file.name}? (y/n/all/none): ').strip().lower()
-                    if user_input == 'all':
-                        yes_to_all = True
-                    elif user_input == 'none':
-                        none_to_all = True
-                        print(f'  Skipping {template_file.name}.\n')
-                        continue
-                    elif user_input != 'y':
-                        print(f'  Skipping {template_file.name}.\n')
-                        continue
-            shutil.copy(template_file, destination_file)
-            print(f'  Copied {template_file.name} to {destination}.\n')
+    """Copy files directly under source, skipping the package initializer."""
+    targets = (Path(destination) / f.name for f in source.iterdir()
+               if f.is_file() and f.name != "__init__.py")
+    for path in files_to_write(targets):
+        shutil.copy(source / path.name, path)
+        print(f'  Copied {path.name} to {destination}.\n')

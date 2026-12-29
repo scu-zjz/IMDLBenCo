@@ -31,6 +31,10 @@ class BencoPath:
         return cls.get_package_dir() / 'statics' / 'base'
 
     @classmethod
+    def get_model_zoo_dir(cls):
+        return cls.get_package_dir() / 'model_zoo'
+
+    @classmethod
     def get_model_zoo_runs_dir(cls):
         return cls.get_package_dir() / 'statics' / 'model_zoo' / 'runs'
     
