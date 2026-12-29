@@ -46,10 +46,10 @@ def get_args_parser():
     # If edge mask activated
     parser.add_argument('--edge_mask_width', default=None, type=int,
                         help='Edge broaden size (in pixels) for edge maks generator.')
-    parser.add_argument('--data_path', default='/root/Dataset/CASIA2.0/', type=str,
-                        help='dataset path, should be our json_dataset or mani_dataset format. Details are in readme.md')
-    parser.add_argument('--test_data_path', default='/root/Dataset/CASIA1.0', type=str,
-                        help='test dataset path, should be our json_dataset or mani_dataset format. Details are in readme.md')
+    parser.add_argument('--data_path', default='<your own path>/CASIA2.0', type=str,
+                        help='Training dataset directory, sample list JSON or balanced dataset JSON.')
+    parser.add_argument('--test_data_path', default='<your own path>/CASIA1.0', type=str,
+                        help='Validation dataset directory or JSON mapping dataset names to paths.')
     # ------------------------------------
     # training related
     parser.add_argument('--batch_size', default=1, type=int,

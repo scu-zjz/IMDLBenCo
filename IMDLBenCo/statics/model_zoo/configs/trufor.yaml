@@ -19,4 +19,4 @@ MODEL:
       DETECTION: 'confpool'
       CONF: true
 TEST:
-  MODEL_FILE: '../weights/trufor.pth.tar'
+  MODEL_FILE: "<your own path>/trufor.pth.tar"

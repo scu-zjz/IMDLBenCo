@@ -9,8 +9,8 @@ torchrun  \
 ./test_robust.py \
     --model Mesorch \
     --world_size 1 \
-    --test_data_path "/mnt/data0/public_datasets/IML/CASIA1.0" \
-    --checkpoint_path "/mnt/data0/xuekang/workspace/Mesorch/ckpt_mesorch/mesorch-98.pth" \
+    --test_data_path "<your own path>/CASIA1.0" \
+    --checkpoint_path "<your own path>/mesorch-98.pth" \
     --test_batch_size 2 \
     --image_size 512 \
     --if_resizing \

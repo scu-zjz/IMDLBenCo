@@ -6,15 +6,15 @@ torchrun  \
     --standalone    \
     --nnodes=1     \
     --nproc_per_node=5 \
-./IMDLBenCo/training_scripts/test.py \
+./test.py \
     --model Trufor \
     --edge_mask_width 7 \
-    --np_pretrain_weights "/mnt/data0/dubo/workspace/IMDLBenCo/IMDLBenCo/model_zoo/trufor/noiseprint.pth" \
-    --mit_b2_pretrain_weights "/mnt/data0/dubo/workspace/IMDLBenCo/IMDLBenCo/model_zoo/trufor/mit_b2.pth" \
-    --config_path "/mnt/data0/dubo/workspace/IMDLBenCo/configs/trufor.yaml" \
+    --np_pretrain_weights "<your own path>/noiseprint.pth" \
+    --mit_b2_pretrain_weights "<your own path>/mit_b2.pth" \
+    --config_path "./configs/trufor.yaml" \
     --world_size 1 \
-    --test_data_json "./runs/test_datasets.json" \
-    --checkpoint_path "/mnt/data0/dubo/workspace/IMDLBenCo/log/train_casiav2full_trufor" \
+    --test_data_json "./test_datasets.json" \
+    --checkpoint_path "<your own path>" \
     --test_batch_size 8 \
     --image_size 512 \
     --if_resizing \

@@ -6,13 +6,13 @@ torchrun  \
     --standalone    \
     --nnodes=1     \
     --nproc_per_node=1 \
-./save_images.py \
+./test_save_images.py \
     --model PSCC_Net \
     --edge_mask_width 7 \
     --world_size 1 \
-    --test_data_path "/mnt/data0/public_datasets/IML/CASIA1.0" \
-    --pretrain_path "/mnt/data0/IMDLBenCo-main/new_workspace/weights/PSCC/hrnet_w18_small_v2.pth" \
-    --checkpoint_path "/mnt/data0/public_datasets/IML/IMDLBenCo_ckpt/pscc_catnet.pth" \
+    --test_data_path "<your own path>/CASIA1.0" \
+    --pretrain_path "<your own path>/hrnet_w18_small_v2.pth" \
+    --checkpoint_path "<your own path>/pscc_catnet.pth" \
     --test_batch_size 2 \
     --image_size 256 \
     --if_resizing \

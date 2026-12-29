@@ -13,7 +13,7 @@ torchrun \
     --nproc_per_node=1 \
 ./train.py \
     --model APSCNet \
-    --pretrained "./checkpoints/apsc_net/APSC-Net.pth" \
+    --pretrained "<your own path>/APSC-Net.pth" \
     --world_size 1 \
     --batch_size 2 \
     --accum_iter 1 \
@@ -25,7 +25,7 @@ torchrun \
     --warmup_epochs 2 \
     --image_size 512 \
     --if_resizing \
-    --test_data_path "./data/CASIA1" \
+    --test_data_path "<your own path>/CASIA1" \
     --test_period 2 \
     --output_dir ${base_dir}/ \
     --log_dir ${base_dir}/ \

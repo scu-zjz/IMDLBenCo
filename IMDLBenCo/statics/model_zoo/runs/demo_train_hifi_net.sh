@@ -8,11 +8,11 @@ torchrun  \
     --nproc_per_node=7 \
 ./train.py \
     --model HiFi_Net \
-    --hrnet_pretrain_path "./checkpoints/hifi_net/hrnet_w18_small_v2.pth" \
+    --hrnet_pretrain_path "<your own path>/hrnet_w18_small_v2.pth" \
     --world_size 1 \
     --batch_size 4 \
     --accum_iter 1 \
-    --data_path "./data/CASIA2.0" \
+    --data_path "<your own path>/CASIA2.0" \
     --epochs 200 \
     --lr 1e-4 \
     --min_lr 1e-6 \
@@ -21,7 +21,7 @@ torchrun  \
     --image_size 256 \
     --if_resizing \
     --if_not_amp \
-    --test_data_path "./data/CASIA1.0" \
+    --test_data_path "<your own path>/CASIA1.0" \
     --test_batch_size 8 \
     --test_period 4 \
     --log_per_epoch_count 20 \

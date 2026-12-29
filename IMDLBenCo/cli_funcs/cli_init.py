@@ -67,9 +67,15 @@ def _copy_model_docs():
     index = [
         '# IMDLBenCo model guides',
         '',
-        'Select a model for setup and checkpoint instructions.',
-        'Run the scripts in [runs](../runs/) from the project root.',
-        'Configuration files are in [configs](../configs/).',
+        'Run scripts in [runs](../runs/) from the project root, e.g. `bash runs/demo_test_hifi_net.sh`.',
+        'Replace `<your own path>` in the selected script and any JSON or [YAML](../configs/) files it uses.',
+        'Keep shell paths quoted. Relative paths are resolved from the project root.',
+        '',
+        '- `test.py` takes a checkpoint directory and [test_datasets.json](../test_datasets.json).',
+        '- `test_robust.py` and `test_save_images.py` take one checkpoint file and one dataset.',
+        '- For mixed training datasets, edit [balanced_dataset.json](../balanced_dataset.json).',
+        '',
+        '## Models',
         '',
     ]
     docs = {}

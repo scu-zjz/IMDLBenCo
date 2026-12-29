@@ -6,6 +6,6 @@ It should include two files:
 
 After `benco init model_zoo`, set both paths in `configs/CAT_full.yaml` to your local weight files.
 ```yaml
-  PRETRAINED_RGB: '/mnt/data0/bingkui/Cat-Net/hrnetv2_w48_imagenet_pretrained.pth'
-  PRETRAINED_DCT: '/mnt/data0/bingkui/Cat-Net/DCT_djpeg.pth.tar'
+  PRETRAINED_RGB: "<your own path>/hrnetv2_w48_imagenet_pretrained.pth"
+  PRETRAINED_DCT: "<your own path>/DCT_djpeg.pth.tar"
 ```

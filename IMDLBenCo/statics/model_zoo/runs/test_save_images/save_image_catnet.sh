@@ -8,10 +8,10 @@ torchrun  \
     --nproc_per_node=4 \
 ./test_save_images.py \
     --model Cat_Net \
-    --cfg_file /mnt/data0/xiaochen/workspace/IMDLBenCo_pure/test_cat/configs/CAT_full.yaml \
+    --cfg_file "./configs/CAT_full.yaml" \
     --world_size 1 \
-    --test_data_path "/mnt/data0/public_datasets/IML/CASIA1.0" \
-    --checkpoint_path "/mnt/data0/public_datasets/IML/IMDLBenCo_ckpt/cat_net_cat_net.pth" \
+    --test_data_path "<your own path>/CASIA1.0" \
+    --checkpoint_path "<your own path>/cat_net_cat_net.pth" \
     --test_batch_size 2 \
     --image_size 512 \
     --if_resizing \

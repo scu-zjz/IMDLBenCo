@@ -7,11 +7,11 @@ torchrun  \
     --nnodes=1     \
     --nproc_per_node=1 \
 ./train.py \
-    --init_weight_path object_former/processed_model_weights.pth \
+    --init_weight_path "<your own path>/processed_model_weights.pth" \
     --model ObjectFormer \
     --world_size 1 \
     --batch_size 12 \
-    --data_path /mnt/data0/public_datasets/IML/CASIA2.0 \
+    --data_path "<your own path>/CASIA2.0" \
     --epochs 1100 \
     --lr 1e-4 \
     --image_size 224 \
@@ -19,7 +19,7 @@ torchrun  \
     --min_lr 5e-7 \
     --weight_decay 0.05 \
     --edge_mask_width 7 \
-    --test_data_path "/mnt/data0/public_datasets/IML/CASIA1.0" \
+    --test_data_path "<your own path>/CASIA1.0" \
     --warmup_epochs 2 \
     --output_dir ${base_dir}/ \
     --log_dir ${base_dir}/ \

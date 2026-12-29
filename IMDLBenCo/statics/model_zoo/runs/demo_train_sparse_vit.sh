@@ -5,17 +5,17 @@ torchrun \
     --standalone \
     --nnodes=1 \
     --nproc_per_node=4 \
-train.py \
+./train.py \
     --model SparseViT \
     --world_size 1 \
     --batch_size 16 \
-    --data_path /mnt/data0/public_datasets/IML/CASIA2.0 \
+    --data_path "<your own path>/CASIA2.0" \
     --epochs 200 \
     --lr 2e-4 \
     --min_lr 0 \
     --weight_decay 0.05 \
-    --pretrained_path "/mnt/data0/xiaochen/workspace/IMDLBenCo_pure/test_sparse_vit/uniformer_image/uniformer_base_in1k.pth" \
-    --test_data_path "/mnt/data0/public_datasets/IML/CASIA1.0" \
+    --pretrained_path "<your own path>/uniformer_base_in1k.pth" \
+    --test_data_path "<your own path>/CASIA1.0" \
     --if_resizing \
     --find_unused_parameters \
     --warmup_epochs 4 \

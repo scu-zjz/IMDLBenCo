@@ -94,6 +94,8 @@ You are using the latest version: 0.1.23.
 Run `benco init model_zoo` in a project directory to get training and test scripts,
 example configurations, and a local copy of the [model guides](IMDLBenCo/model_zoo/).
 Open `model_zoo/README.md` for links to the guides in `model_zoo/<model>/README.md`.
+Replace `<your own path>` in the demo and its JSON or YAML files with your local paths.
+Run the script from the project root, for example `bash runs/demo_test_hifi_net.sh`.
 
 For further guidance, please **click the buttons below** for official documentation:
 
