@@ -34,6 +34,8 @@ Zeyu Lei†, Xinyu Yang†, Chi-Man Pun, Jiancheng Lv, [Jizhe Zhou](https://knig
 
 ## 📰News
 
+- [2026/12] **IMDLBenCo v0.1.46** adds [APSC-Net](https://github.com/scu-zjz/IMDLBenCo/tree/main/IMDLBenCo/model_zoo/apsc_net) and [HiFi-Net](https://github.com/scu-zjz/IMDLBenCo/tree/main/IMDLBenCo/model_zoo/hifi_net) to the model zoo. Run `benco init model_zoo` to get the demo scripts and a local guide for each model.
+
 - [2026/10] Our work, **[PAL](https://arxiv.org/abs/2610.07916)**, has been accepted to **NeurIPS 2026(Oral)**!!! It explicitly disentangles manipulation artifacts through pairwise edit relations to improve image manipulation localization across diverse architectures. 🎉🎉🎉
 
 - [2026/08/28] **Blog**: [分久必合：统一的伪造图像检测](https://knightzjz.github.io/blog/unified-fid.html) / [Unified Fake Image Detection](https://knightzjz.github.io/blog/unified-fid-en.html) — an introduction to the Unified Fake Image Detection task and the discussion on why this task matters, and where the field is heading.
@@ -49,7 +51,7 @@ Zeyu Lei†, Xinyu Yang†, Chi-Man Pun, Jiancheng Lv, [Jizhe Zhou](https://knig
 
 > [!IMPORTANT]
 > **Upgrade to LATEST VERSION to Avoid Bugs!**
-> - We **Highly Recommend** everyone update IMDLBenCo to the latest version `v0.1.29` since we fixed a bug🐞 that may lead to inaccurate image-level metrics!!! For details, see [IMDLBenCo v0.1.27 Release Notes](https://github.com/scu-zjz/IMDLBenCo/releases/tag/v0.1.27).
+> - We recommend using the latest version of IMDLBenCo for accurate image-level metrics. For details on the earlier bug, see [IMDLBenCo v0.1.27 Release Notes](https://github.com/scu-zjz/IMDLBenCo/releases/tag/v0.1.27).
 > 
 > **Known Differences with original CAT-Net Protocol**
 > 
@@ -83,11 +85,11 @@ This repository is under rapid development, thus, you can also use the command a
 
 If everything works well, it should look like this:
 ```
-IMDLBenCo codebase version: 0.1.23
+IMDLBenCo codebase version: 0.1.46
         Checking for updates...
-        Local version:  0.1.23
-        PyPI newest version:  0.1.23
-You are using the latest version: 0.1.23.
+        Local version:  0.1.46
+        PyPI newest version:  0.1.46
+You are using the latest version: 0.1.46.
 ```
 *****
 
