@@ -2,4 +2,4 @@
     - [official repo of MAE](https://github.com/facebookresearch/mae)
     - [download link of MAE pre-trained ViT-B](https://dl.fbaipublicfiles.com/mae/pretrain/mae_pretrain_vit_base.pth)
 
-- By default, our commend for training takes this dir as the place where pre-trained weights are. Therefore, you should place your downloaded weights in this directory, or re-direct to your custom dir of MAE weights. 
+- After `benco init model_zoo`, set `--vit_pretrain_path` in `runs/demo_train_iml_vit.sh` to the downloaded MAE checkpoint.

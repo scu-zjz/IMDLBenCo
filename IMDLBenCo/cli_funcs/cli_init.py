@@ -1,8 +1,11 @@
 import os
 import re
-from colorama import init, Fore, Style
+from pathlib import Path
+
+from colorama import Fore, Style
 from IMDLBenCo.utils.paths import BencoPath
-from .copy_funcs import copy_files, copy_file 
+from .copy_funcs import copy_files, files_to_write
+
 
 def _copy_train_scripts():
     current_dir = os.getcwd()
@@ -51,7 +54,43 @@ def _copy_demo_configs():
     if not os.path.exists(target_dir):
         os.makedirs(target_dir)
     copy_files(BencoPath.get_model_zoo_configs_dir(), target_dir)
-    
+
+
+def _copy_model_docs():
+    """Keep each model's guide and local notices together, separate from the code."""
+    source = BencoPath.get_model_zoo_dir()
+    target = Path.cwd() / 'model_zoo'
+    guides = sorted(p for p in source.glob('*/README.md') if p.is_file())
+    if not guides:
+        return
+
+    index = [
+        '# IMDLBenCo model guides',
+        '',
+        'Select a model for setup and checkpoint instructions.',
+        'Run the scripts in [runs](../runs/) from the project root.',
+        'Configuration files are in [configs](../configs/).',
+        '',
+    ]
+    docs = {}
+    for guide in guides:
+        name = guide.parent.name
+        index.append(f'- [`{name}`](./{name}/README.md)')
+        docs[target / name / guide.name] = guide.read_bytes()
+        # Preserve local links to license and attribution files (e.g. APSC-Net).
+        for filename in ('LICENSE', 'NOTICE', 'UPSTREAM_NOTICE.md'):
+            notice = guide.parent / filename
+            if notice.is_file():
+                docs[target / name / filename] = notice.read_bytes()
+    docs[target / 'README.md'] = ('\n'.join(index) + '\n').encode('utf-8')
+
+    changed = (path for path, data in docs.items() if not path.is_file() or path.read_bytes() != data)
+    for path in files_to_write(changed):
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(docs[path])
+    print('  Model guides: model_zoo/README.md')
+
+
 # hejack train.py test.py test_robust.py with self defined model
 def _inject_after_last_import(path, inject):
     # 读取文件内容
@@ -101,6 +140,7 @@ def cli_init(config, subcommand):
         _copy_demo_runs() 
         _copy_demo_configs()
         _copy_dataset_json()
+        _copy_model_docs()
     # base initialize that only contain default scripts
     if subcommand == "backbone":
         _copy_train_scripts()

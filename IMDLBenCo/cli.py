@@ -50,7 +50,9 @@ def main():
     parser_init_base.set_defaults(subcommand='base')
 
     # init model_zoo
-    parser_init_model_zoo = init_subparsers.add_parser('model_zoo', help='Initialize the model zoo')
+    init_subparsers.add_parser(
+        'model_zoo', help='Copy model zoo scripts, configs and model guides into the current directory'
+    )
     
     # init backbone
     parser_init_backbone = init_subparsers.add_parser('backbone', help='Initialize the backbone')

@@ -91,6 +91,10 @@ You are using the latest version: 0.1.23.
 ```
 *****
 
+Run `benco init model_zoo` in a project directory to get training and test scripts,
+example configurations, and a local copy of the [model guides](IMDLBenCo/model_zoo/).
+Open `model_zoo/README.md` for links to the guides in `model_zoo/<model>/README.md`.
+
 For further guidance, please **click the buttons below** for official documentation:
 
 [![Documents](https://img.shields.io/badge/Documents-Go_to_Main_Page-brightgreen?logo=read-the-docs)](https://scu-zjz.github.io/IMDLBenCo-doc/) [![Documents](https://img.shields.io/badge/中文文档-前往主页-brightgreen?logo=read-the-docs)](https://scu-zjz.github.io/IMDLBenCo-doc/zh/)
