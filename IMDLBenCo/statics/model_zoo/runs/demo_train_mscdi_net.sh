@@ -18,9 +18,9 @@ torchrun  \
     --min_lr 5e-7 \
     --weight_decay 0.05 \
     --edge_mask_width 7 \
-    --backbone_weights_path /mnt/public/public_models/segformer/imagenet1k_pretrained/mit_b4.pth \
-    --data_path /mnt/data0/public_datasets/IML/CASIA2.0 \
-    --test_data_path /mnt/data0/public_datasets/IML/CASIA1.0 \
+    --backbone_weights_path "<your own path>/mit_b4.pth" \
+    --data_path "<your own path>/CASIA2.0" \
+    --test_data_path "<your own path>/CASIA1.0" \
     --warmup_epochs 4 \
     --output_dir ${base_dir}/ \
     --log_dir ${base_dir}/ \

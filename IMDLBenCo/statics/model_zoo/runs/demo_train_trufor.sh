@@ -12,9 +12,9 @@ torchrun  \
     --model Trufor \
     --world_size 1 \
     --batch_size 8 \
-    --data_path /mnt/data0/public_datasets/IML/CASIA2.0 \
-    --np_pretrain_weights "/mnt/data0/dubo/workspace/IMDLBenCo/IMDLBenCo/model_zoo/trufor/noiseprint.pth" \
-    --mit_b2_pretrain_weights "/mnt/data0/dubo/workspace/IMDLBenCo/IMDLBenCo/model_zoo/trufor/mit_b2.pth" \
+    --data_path "<your own path>/CASIA2.0" \
+    --np_pretrain_weights "<your own path>/noiseprint.pth" \
+    --mit_b2_pretrain_weights "<your own path>/mit_b2.pth" \
     --config_path "./configs/trufor.yaml" \
     --phase 2 \
     --det_resume_ckpt "" \
@@ -28,7 +28,7 @@ torchrun  \
     --min_lr 0 \
     --weight_decay 0.05 \
     --edge_mask_width 7 \
-    --test_data_path "/mnt/data0/public_datasets/IML/CASIA1.0" \
+    --test_data_path "<your own path>/CASIA1.0" \
     --warmup_epochs 2 \
     --output_dir ${base_dir}/ \
     --log_dir ${base_dir}/ \

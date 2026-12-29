@@ -8,10 +8,10 @@ torchrun  \
     --nproc_per_node=1 \
 ./train.py \
     --model segformer \
-    --pretrain_pth_path /mnt/data0/user/workspace/IMDLBench/IMDLBench/modules/baselines/mit_b2.pth \
+    --pretrain_pth_path "<your own path>/mit_b2.pth" \
     --world_size 1 \
     --batch_size 1 \
-    --data_path /mnt/data0/public_datasets/IML/CASIA2.0 \
+    --data_path "<your own path>/CASIA2.0" \
     --epochs 200 \
     --lr 1e-4 \
     --image_size 1024 \
@@ -19,7 +19,7 @@ torchrun  \
     --min_lr 5e-7 \
     --weight_decay 0.05 \
     --edge_mask_width 7 \
-    --test_data_path "/mnt/data0/public_datasets/IML/CASIA1.0" \
+    --test_data_path "<your own path>/CASIA1.0" \
     --warmup_epochs 2 \
     --output_dir ${base_dir}/ \
     --log_dir ${base_dir}/ \

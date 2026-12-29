@@ -46,11 +46,12 @@ def get_args_parser():
     # If edge mask activated
     parser.add_argument('--edge_mask_width', default=None, type=int,
                         help='Edge broaden size (in pixels) for edge maks generator.')
-    parser.add_argument('--test_data_path', default='/root/Dataset/CASIA1.0', type=str,
-                        help='test dataset path, should be our JsonDataset or Manidataset format. Details are in readme.md')
+    parser.add_argument('--test_data_path', default='<your own path>/CASIA1.0', type=str,
+                        help='Single test dataset directory or JSON list of image and mask pairs.')
     # ------------------------------------
     # Testing 相关的参数
-    parser.add_argument('--checkpoint_path', default = '/root/workspace/IML-ViT/output_dir', type=str, help='path to the dir where saving checkpoints')
+    parser.add_argument('--checkpoint_path', default='<your own path>/checkpoint-0.pth', type=str,
+                        help='Path to a single .pth checkpoint file.')
     parser.add_argument('--test_batch_size', default=2, type=int,
                         help="batch size for testing")
     parser.add_argument('--no_model_eval', action='store_true', 

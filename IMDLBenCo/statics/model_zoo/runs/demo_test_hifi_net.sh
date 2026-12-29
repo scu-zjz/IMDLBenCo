@@ -8,10 +8,10 @@ torchrun  \
     --nproc_per_node=7 \
 ./test.py \
     --model HiFi_Net \
-    --hrnet_pretrain_path "./checkpoints/hifi_net/hrnet_w18_small_v2.pth" \
+    --hrnet_pretrain_path "<your own path>/hrnet_w18_small_v2.pth" \
     --world_size 1 \
     --test_data_json "./test_datasets.json" \
-    --checkpoint_path "./output_dir_hifi_net" \
+    --checkpoint_path "<your own path>" \
     --test_batch_size 8 \
     --image_size 256 \
     --if_resizing \

@@ -10,7 +10,7 @@ torchrun  \
 ./test.py \
     --model MSCDI_Net \
     --edge_mask_width 7 \
-    --backbone_weights_path /mnt/public/public_models/segformer/imagenet1k_pretrained/mit_b4.pth \
+    --backbone_weights_path "<your own path>/mit_b4.pth" \
     --world_size 4 \
     --test_batch_size 4 \
     --image_size 512 \
@@ -18,5 +18,5 @@ torchrun  \
     --output_dir ${base_dir} \
     --log_dir ${base_dir} \
     --test_data_json "./test_datasets.json" \
-    --checkpoint_path "./output_dir/MSCDI_Net" \
+    --checkpoint_path "<your own path>" \
 2>${base_dir}/error.log 1>${base_dir}/logs.log

@@ -13,7 +13,7 @@ torchrun \
     --model APSCNet \
     --world_size 1 \
     --test_data_json "./test_datasets.json" \
-    --checkpoint_path "./checkpoints/apsc_net/imdlbenco" \
+    --checkpoint_path "<your own path>" \
     --test_batch_size 1 \
     --image_size 512 \
     --if_resizing \

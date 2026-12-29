@@ -10,8 +10,8 @@ torchrun  \
     --model MVSSNet \
     --edge_mask_width 7 \
     --world_size 1 \
-    --test_data_path "/mnt/data0/public_datasets/IML/CASIA1.0" \
-    --checkpoint_path "/mnt/data0/sulei/workspace/IMDLBench/output_dir_MVSS_bachsize32_best/checkpoint-104.pth" \
+    --test_data_path "<your own path>/CASIA1.0" \
+    --checkpoint_path "<your own path>/checkpoint-104.pth" \
     --test_batch_size 2 \
     --image_size 512 \
     --no_model_eval \

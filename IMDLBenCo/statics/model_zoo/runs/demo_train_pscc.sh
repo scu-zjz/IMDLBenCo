@@ -12,8 +12,8 @@ torchrun  \
     --model PSCC_Net \
     --world_size 1 \
     --batch_size 16 \
-    --data_path /mnt/data0/public_datasets/IML/CASIA2.0 \
-    --pretrain_path "/mnt/data0/xiaochen/workspace/IMDLBenCo_pure/test_cat_net/hrnet_w18_small_v2.pth" \
+    --data_path "<your own path>/CASIA2.0" \
+    --pretrain_path "<your own path>/hrnet_w18_small_v2.pth" \
     --epochs 150 \
     --lr 1e-4 \
     --image_size 256 \
@@ -23,7 +23,7 @@ torchrun  \
     --edge_mask_width 7 \
     --if_predict_label \
     --if_not_amp \
-    --test_data_path "/mnt/data0/public_datasets/IML/CASIA1.0" \
+    --test_data_path "<your own path>/CASIA1.0" \
     --warmup_epochs 2 \
     --output_dir ${base_dir}/ \
     --log_dir ${base_dir}/ \

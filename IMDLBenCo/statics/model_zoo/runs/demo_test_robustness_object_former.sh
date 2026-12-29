@@ -10,8 +10,8 @@ torchrun  \
     --model ObjectFormer \
     --edge_mask_width 7 \
     --world_size 1 \
-    --test_data_path "/mnt/data0/public_datasets/IML/CASIA1.0" \
-    --checkpoint_path "/mnt/data0/username/workspace/IMDLBench/output_test/standard/output_dir_pretrain_224_1100_12_1e4_checkpoint-1052.pth" \
+    --test_data_path "<your own path>/CASIA1.0" \
+    --checkpoint_path "<your own path>/output_dir_pretrain_224_1100_12_1e4_checkpoint-1052.pth" \
     --test_batch_size 2 \
     --image_size 224 \
     --if_resizing \

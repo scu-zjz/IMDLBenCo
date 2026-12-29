@@ -10,7 +10,7 @@ torchrun  \
     --model MVSSNet \
     --world_size 1 \
     --batch_size 1 \
-    --data_path /mnt/data0/public_datasets/IML/CASIA2.0 \
+    --data_path "<your own path>/CASIA2.0" \
     --epochs 200 \
     --lr 2e-5 \
     --image_size 512 \
@@ -21,7 +21,7 @@ torchrun  \
     --min_lr 5e-7 \
     --weight_decay 0.05 \
     --edge_mask_width 7 \
-    --test_data_path "/mnt/data0/public_datasets/IML/CASIA1.0" \
+    --test_data_path "<your own path>/CASIA1.0" \
     --warmup_epochs 2 \
     --output_dir ${base_dir}/ \
     --log_dir ${base_dir}/ \

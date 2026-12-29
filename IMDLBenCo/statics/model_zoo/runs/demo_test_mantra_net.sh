@@ -11,7 +11,7 @@ torchrun  \
     --edge_mask_width 7 \
     --world_size 1 \
     --test_data_json "./test_datasets.json" \
-    --checkpoint_path "/mnt/data0/xiaochen/workspace/IMDLBenCo_pure/check_span/output_dir" \
+    --checkpoint_path "<your own path>" \
     --test_batch_size 3 \
     --image_size 512 \
     --if_padding \

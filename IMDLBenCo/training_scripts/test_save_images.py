@@ -7,7 +7,7 @@ import argparse
 import datetime
 from pathlib import Path
 import albumentations as albu
-from torch.utils.tensorboard import SummaryWriter
+import torch.multiprocessing
 
 import IMDLBenCo.training_scripts.utils.misc as misc
 
@@ -38,11 +38,12 @@ def get_args_parser():
     # If edge mask activated
     parser.add_argument('--edge_mask_width', default=None, type=int,
                         help='Edge broaden size (in pixels) for edge maks generator.')
-    parser.add_argument('--test_data_path', default='/root/Dataset/CASIA1.0', type=str,
-                        help='test dataset json, should be a json file contains many datasets. Details are in readme.md')
+    parser.add_argument('--test_data_path', default='<your own path>/CASIA1.0', type=str,
+                        help='Single test dataset directory or JSON list of image and mask pairs.')
     # ------------------------------------
     # Testing 相关的参数
-    parser.add_argument('--checkpoint_path', default = '/root/workspace/IML-ViT/output_dir', type=str, help='path to the dir where saving checkpoints')
+    parser.add_argument('--checkpoint_path', default='<your own path>/checkpoint-0.pth', type=str,
+                        help='Path to a single .pth checkpoint file.')
     parser.add_argument('--test_batch_size', default=2, type=int,
                         help="batch size for testing")
     parser.add_argument('--no_model_eval', action='store_true', 
@@ -81,10 +82,16 @@ def get_args_parser():
 
     return args, model_args
 
+
+def _load_checkpoint(model, checkpoint_path, device):
+    print("Loading checkpoint: %s" % checkpoint_path)
+    checkpoint = torch.load(checkpoint_path, map_location=device, weights_only=False)
+    model.load_state_dict(checkpoint['model'])
+
+
 def main(args, model_args):
     # init parameters for distributed training
     misc.init_distributed_mode(args)
-    import torch.multiprocessing
     torch.multiprocessing.set_sharing_strategy('file_system')
     print('job dir: {}'.format(os.path.dirname(os.path.realpath(__file__))))
     print("=====args:=====")
@@ -210,13 +217,7 @@ def main(args, model_args):
         drop_last=True,
     )
 
-    chkpt_dir = args.checkpoint_path
-    print(chkpt_dir)
-
-    print("Loading checkpoint: %s" % chkpt_dir)
-    ckpt = os.path.join(args.checkpoint_path, chkpt_dir)
-    ckpt = torch.load(ckpt, map_location=args.device, weights_only=False)
-    model.module.load_state_dict(ckpt['model'])            
+    _load_checkpoint(model_without_ddp, args.checkpoint_path, args.device)
     test_stats = inference_and_save_one_epoch(
                 model=model,
                 data_loader=dataloader_test,

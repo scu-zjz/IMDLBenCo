@@ -10,11 +10,11 @@ torchrun  \
     --model Cat_Net \
     --world_size 1 \
     --test_data_json "./test_datasets.json" \
-    --checkpoint_path "/home/bingkui/IMDLBenCo/output_dir_balance" \
+    --checkpoint_path "<your own path>" \
     --test_batch_size 3 \
     --if_resizing \
     --image_size 512 \
-    --cfg_file "/home/bingkui/workspace/IMDLBenCo/configs/CAT_full.yaml" \
+    --cfg_file "./configs/CAT_full.yaml" \
     --output_dir ${base_dir}/ \
     --log_dir ${base_dir}/ \
 2> ${base_dir}/error.log 1>${base_dir}/logs.log

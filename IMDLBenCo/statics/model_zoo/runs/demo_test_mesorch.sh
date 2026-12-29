@@ -10,7 +10,7 @@ torchrun  \
     --model Mesorch \
     --world_size 4 \
     --test_data_json "./test_datasets.json" \
-    --checkpoint_path "./ckpt_mesorch/" \
+    --checkpoint_path "<your own path>" \
     --test_batch_size 2 \
     --image_size 512 \
     --if_resizing \

@@ -10,8 +10,8 @@ torchrun  \
     --model IML_ViT \
     --edge_mask_width 7 \
     --world_size 1 \
-    --test_data_path "/mnt/data0/public_datasets/IML/CASIA1.0" \
-    --checkpoint_path "/mnt/data0/public_datasets/IML/IMDLBenCo_ckpt/iml_vit_casiav2.pth" \
+    --test_data_path "<your own path>/CASIA1.0" \
+    --checkpoint_path "<your own path>/iml_vit_casiav2.pth" \
     --test_batch_size 2 \
     --image_size 1024 \
     --if_padding \
