@@ -8,6 +8,7 @@ import torch
 import yaml
 
 from IMDLBenCo.cli import main
+from IMDLBenCo.registry import MODELS
 from IMDLBenCo.training_scripts.test_save_images import _load_checkpoint
 from IMDLBenCo.utils.paths import BencoPath
 
@@ -23,7 +24,7 @@ def project(tmp_path, monkeypatch):
     return tmp_path
 
 
-def test_demo_paths(project):
+def test_demo_paths_and_model_names(project):
     # Inspect the generated commands without executing any training code.
     runs = BencoPath.get_model_zoo_runs_dir()
     scripts = sorted(runs.rglob("*.sh"))
@@ -35,6 +36,8 @@ def test_demo_paths(project):
         entries = [arg for arg in args if arg.endswith(".py")]
         assert entries, script
         for index, arg in enumerate(args):
+            if arg == "--model":
+                assert args[index + 1] in MODELS, script
             value = arg.split("=", 1)[-1]
             # Also catch Windows drives and rooted paths when CI runs on Linux.
             assert not PureWindowsPath(value).anchor, (script, arg)
