@@ -1,4 +1,5 @@
 rich
+requests
 fvcore
 albumentations==1.3.0
 matplotlib
